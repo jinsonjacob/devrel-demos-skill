@@ -2,9 +2,9 @@
 name: repo-walkthrough
 description: >-
   Visualize a repository or git diff with an interactive architecture website,
-  a Mermaid sequence diagram, and optional narrated video. Use for codebase
-  walkthroughs, onboarding, or requests to diagram the order of calls and
-  events in an operation.
+  Mermaid sequence and data-flow diagrams, and optional narrated video. Use
+  for codebase walkthroughs, onboarding, or requests to diagram call order
+  or how data moves through a system.
 compatibility: >-
   Website mode requires Python 3, Node.js 20.11+, and a browser, with an
   optional GEMINI_API_KEY for Gemini TTS audio. Website and video mode
@@ -18,8 +18,8 @@ metadata:
 # Repo Walkthrough Skill
 
 Turn any repository (local directory, public GitHub repo, private GitHub repo,
-or git diff) into an interactive architecture graph website, a Mermaid
-sequence diagram, and an optional voice-narrated MP4 walkthrough video.
+or git diff) into an interactive architecture graph website, Mermaid
+sequence and data-flow diagrams, and an optional voice-narrated MP4 video.
 
 In all commands below, `<skill-dir>` refers to the directory containing this
 `SKILL.md` file, such as `<plugin-root>/skills/repo-walkthrough` when installed
@@ -30,9 +30,9 @@ copied as a standalone skill.
 ## Output Options
 
 Support two modes (ask the user which they want if not specified, or default to
-**Website** first and offer **Website + Video**). Both modes include a Mermaid
-sequence diagram in `diagrams.md`. For a sequence-diagram-only request, analyze
-the source, then author the diagram and return it as Markdown.
+**Website** first and offer **Website + Video**). Both modes include Mermaid
+sequence and data-flow diagrams in `diagrams.md`. For a diagram-only request,
+analyze the source, then author and return the requested diagrams as Markdown.
 
 1.  **Option 1: Website (`--mode website`)**
     -   Generates a standalone interactive architecture viewer (`index.html` +
@@ -134,24 +134,31 @@ Follow the schema and coordinate grid in
             filename (e.g. `"03 vision extraction.sql"`, `"in route.ts"`) so the
             highlight switches right when the file is mentioned.
 
-### Step 3: Author the Sequence Diagram
+### Step 3: Author the Sequence and Data-Flow Diagrams
 
 Choose one representative operation that starts at a verified entry point and
 ends at an observable result. For a diff, choose an affected operation and
-identify the revision shown. Trace the relevant call sites before authoring
-the diagram.
+identify the revision shown. Trace the relevant call sites and follow the
+payloads through the code before authoring the diagrams.
 
-- Use a fenced Mermaid `sequenceDiagram` block. Give actors and components
-  short aliases with descriptive labels. Avoid Mermaid keywords such as
-  `loop` and `end` as aliases, even when capitalized.
+- For call order, use a fenced Mermaid `sequenceDiagram` block. Give actors
+  and components short aliases with descriptive labels. Avoid using Mermaid
+  keywords such as `loop` and `end` as aliases, even when capitalized.
 - Show the trigger, call order, significant replies or callbacks, and the
   result. Label each message with the operation and the payload when it
   clarifies the handoff. Show `alt`, `opt`, or `loop` for branches or
   repetition only when their behavior is verified in the source.
-- Add a sentence describing the scenario and source links for the key
-  transitions. Use revision-pinned links for GitHub when the commit is known.
-- Save the diagram in `diagrams.md` alongside `index.html` and `data.js`.
-  For a diagram-only request, return it inline unless the user asks for a file.
+- For data movement, use a fenced Mermaid `flowchart LR` or `flowchart TD`
+  block. Trace the representative payload from its source to its destination.
+  Label each arrow with the payload or representation being transferred.
+  Show where the code transforms it, keeps it in memory, persists it, or
+  sends it across a process or service boundary. Include only the storage
+  and boundaries involved in the traced operation.
+- Give each diagram a scope sentence and source links for key transitions.
+  Use revision-pinned GitHub links when the commit is known.
+- Save both diagrams in `diagrams.md` alongside `index.html` and `data.js`.
+  For a diagram-only request, return the requested diagrams inline unless
+  the user asks for a file.
 
 ### Step 4: Validate & Build (Website or Website + Video)
 
@@ -176,6 +183,7 @@ node <skill-dir>/scripts/build_walkthrough.mjs \
   --open
 ```
 
-Verify the diagram against the source call order and render it in a
-Mermaid-capable viewer when available. Return links to `index.html` and
-`diagrams.md` for the full walkthrough.
+Verify the sequence against the source call order. Check each data-flow
+arrow for direction, payload, and any transformation it implies. Render
+both Mermaid blocks in a Mermaid-capable viewer when available.
+Return links to `index.html` and `diagrams.md` for the full walkthrough.
