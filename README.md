@@ -2,11 +2,12 @@
 
 This repository contains code that supports talks, blogs, workshops, and other activities the Google Cloud Developer Relations team engages in. It serves as a central hub for practical examples and proof-of-concepts across various Google Cloud products and services.
 
-## Generate a sequence diagram with Repo Walkthrough
+## Generate sequence and data-flow diagrams with Repo Walkthrough
 
 The [Repo Walkthrough skill](./agents/repo-walkthrough/skills/repo-walkthrough/SKILL.md)
-traces a request, command, or job through the source code and shows the order
-of calls, callbacks, and returns in a Mermaid sequence diagram.
+traces a request, command, or job through the source code. A Mermaid sequence
+diagram shows the order of calls and replies. A data-flow diagram shows what
+data moves, where it changes format, and where it is stored.
 
 To enable the skill in Codex, run these commands from your terminal.
 
@@ -21,9 +22,10 @@ ln -s ../../agents/repo-walkthrough/skills/repo-walkthrough .agents/skills/repo-
 Open the cloned repository in Codex and try one of these prompts.
 
 - **Sequence diagram only** — `$repo-walkthrough Create a Mermaid sequence diagram for one operation in <repository URL>.`
+- **Data-flow diagram only** — `$repo-walkthrough Trace the data for one request in <repository URL> and create a Mermaid data-flow diagram.`
 - **Full walkthrough** — `$repo-walkthrough Build an interactive walkthrough for <repository URL> and trace one representative request.`
 
-The full walkthrough saves the sequence diagram in `diagrams.md` alongside
+The full walkthrough saves both diagrams in `diagrams.md` alongside
 `index.html` and `data.js`. Open `diagrams.md` on GitHub or in a
 Mermaid-capable Markdown viewer. See the [Repo Walkthrough demo](./agents/repo-walkthrough)
 for prerequisites and video options.

@@ -16,8 +16,9 @@ repository were generated with
 
 ## Output Modes
 
-Both modes include a Mermaid sequence diagram in `diagrams.md`, which traces
-a representative operation through the code.
+Both modes include Mermaid sequence and data-flow diagrams in `diagrams.md`.
+The sequence diagram traces call order. The data-flow diagram shows which
+payloads move between components and where they change format or are stored.
 
 1.  **Website (`--mode website`)**
     -   Generates an interactive web page where you can explore the repository's
